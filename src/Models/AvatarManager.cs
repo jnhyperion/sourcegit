@@ -86,6 +86,10 @@ namespace SourceGit.Models
 
                         url = $"https://avatars.githubusercontent.com/{githubUser}";
                     }
+                    else if (email.Trim().Equals("jnhuang@telenavsoftware.com", StringComparison.OrdinalIgnoreCase))
+                    {
+                        url = "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/5a1be6ceb87a44359db0d797/21c35763-bb3f-43e2-831c-bcb7734d29a3/128";
+                    }
 
                     var localFile = Path.Combine(_storePath, md5);
                     Bitmap img = null;
