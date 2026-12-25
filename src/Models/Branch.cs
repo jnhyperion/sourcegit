@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace SourceGit.Models
 {
@@ -27,6 +28,23 @@ namespace SourceGit.Models
         public bool HasWorktree => !IsCurrent && !string.IsNullOrEmpty(WorktreePath);
         public string FriendlyName => IsLocal ? Name : $"{Remote}/{Name}";
         public bool IsTrackStatusVisible => Ahead.Count > 0 || Behind.Count > 0;
+        public bool HasRemoteUpstream => IsLocal && !IsUpstreamGone && Upstream != null && Upstream.StartsWith(REMOTE_PREFIX, StringComparison.Ordinal);
+
+        /// <summary>
+        ///     Whether this local branch tracks a remote branch with a different name.
+        /// </summary>
+        public bool IsUpstreamNameMismatched
+        {
+            get
+            {
+                if (!HasRemoteUpstream)
+                    return false;
+
+                // Upstream: refs/remotes/<remote>/<name>
+                var sep = Upstream.IndexOf('/', REMOTE_PREFIX.Length);
+                return sep > 0 && !Upstream.AsSpan(sep + 1).Equals(Name, StringComparison.Ordinal);
+            }
+        }
 
         public string TrackStatusDescription
         {
@@ -40,5 +58,7 @@ namespace SourceGit.Models
                 return behind > 0 ? $"{behind}↓" : string.Empty;
             }
         }
+
+        private const string REMOTE_PREFIX = "refs/remotes/";
     }
 }

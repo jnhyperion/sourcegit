@@ -68,6 +68,10 @@
                     <Border Background="OrangeRed" Margin="4,0,0,0" CornerRadius="4" VerticalAlignment="Center" IsVisible="{Binding IsUpstreamGone}">
                       <TextBlock Text="{DynamicResource Text.BranchTree.InvalidUpstream}" FontSize="12" Margin="4,1" Foreground="White" VerticalAlignment="Center"/>
                     </Border>
+
+                    <Border Background="OrangeRed" Margin="4,0,0,0" CornerRadius="4" VerticalAlignment="Center" IsVisible="{Binding IsUpstreamNameMismatched}">
+                      <TextBlock Text="{DynamicResource Text.BranchTree.UpstreamNameMismatched}" FontSize="12" Margin="4,1" Foreground="White" VerticalAlignment="Center"/>
+                    </Border>
                   </StackPanel>
 
                   <TextBlock Grid.Row="1" Grid.Column="0"
@@ -168,6 +172,15 @@
                       Margin="8,0"
                       Background="Transparent"
                       IsVisible="{Binding ShowUpstreamGoneTip}">
+                <Path Data="{StaticResource Icons.Error}" Fill="DarkOrange"/>
+              </Border>
+
+              <!-- Upstream has a different name tip -->
+              <Border Grid.Column="2"
+                      Width="12" Height="12"
+                      Margin="8,0"
+                      Background="Transparent"
+                      IsVisible="{Binding ShowUpstreamNameMismatchedTip}">
                 <Path Data="{StaticResource Icons.Error}" Fill="DarkOrange"/>
               </Border>
 

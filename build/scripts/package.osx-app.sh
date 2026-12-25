@@ -8,6 +8,14 @@ mkdir -p SourceGit.app/Contents/Resources
 mv SourceGit SourceGit.app/Contents/MacOS
 cp resources/app/App.icns SourceGit.app/Contents/Resources/App.icns
 sed "s/SOURCE_GIT_VERSION/$VERSION/g" resources/app/App.plist > SourceGit.app/Contents/Info.plist
+
+# Name shown by Finder and the Dock. The bundle itself stays `SourceGit.app` so existing paths keep working.
+mkdir -p SourceGit.app/Contents/Resources/en.lproj
+cat > SourceGit.app/Contents/Resources/en.lproj/InfoPlist.strings <<'EOF'
+CFBundleName = "Johnny's SourceGit";
+CFBundleDisplayName = "Johnny's SourceGit";
+EOF
+
 rm -rf SourceGit.app/Contents/MacOS/{SourceGit.dsym,*.pdb}
 
 case "$RUNTIME" in

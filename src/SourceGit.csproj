@@ -9,7 +9,7 @@
     <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
     <InvariantGlobalization>false</InvariantGlobalization>
 
-    <Product>SourceGit</Product>
+    <Product>Johnny's SourceGit</Product>
     <Description>OpenSource GIT client</Description>
     <Company>sourcegit-org</Company>
     <Copyright>Copyright © $([System.DateTime]::Now.Year) sourcegit-org.</Copyright>

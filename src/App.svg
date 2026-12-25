@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1FB8A8"/>
+      <stop offset="1" stop-color="#0B5563"/>
+    </linearGradient>
+    <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="820">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D6F5F0"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD166"/>
+      <stop offset="1" stop-color="#FFA62B"/>
+    </linearGradient>
+    <clipPath id="clip"><path d="M382.8 100.0 L641.2 100.0 C722.6 100.0 763.3 100.0 807.2 113.9 C855.0 131.3 892.7 169.0 910.1 216.8 C924.0 260.7 924.0 301.4 924.0 382.8 L924.0 641.2 C924.0 722.6 924.0 763.3 910.1 807.2 C892.7 855.0 855.0 892.7 807.2 910.1 C763.3 924.0 722.6 924.0 641.2 924.0 L382.8 924.0 C301.4 924.0 260.7 924.0 216.8 910.1 C169.0 892.7 131.3 855.0 113.9 807.2 C100.0 763.3 100.0 722.6 100.0 641.2 L100.0 382.8 C100.0 301.4 100.0 260.7 113.9 216.8 C131.3 169.0 169.0 131.3 216.8 113.9 C260.7 100.0 301.4 100.0 382.8 100.0 Z"/></clipPath>
+    <filter id="plate" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".3"/>
+    </filter>
+    <filter id="glyph" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feDropShadow dx="14" dy="26" stdDeviation="22" flood-color="#03282F" flood-opacity=".6"/>
+    </filter>
+  </defs>
+  <path d="M382.8 100.0 L641.2 100.0 C722.6 100.0 763.3 100.0 807.2 113.9 C855.0 131.3 892.7 169.0 910.1 216.8 C924.0 260.7 924.0 301.4 924.0 382.8 L924.0 641.2 C924.0 722.6 924.0 763.3 910.1 807.2 C892.7 855.0 855.0 892.7 807.2 910.1 C763.3 924.0 722.6 924.0 641.2 924.0 L382.8 924.0 C301.4 924.0 260.7 924.0 216.8 910.1 C169.0 892.7 131.3 855.0 113.9 807.2 C100.0 763.3 100.0 722.6 100.0 641.2 L100.0 382.8 C100.0 301.4 100.0 260.7 113.9 216.8 C131.3 169.0 169.0 131.3 216.8 113.9 C260.7 100.0 301.4 100.0 382.8 100.0 Z" fill="url(#bg)" filter="url(#plate)"/>
+  <g clip-path="url(#clip)">
+    <g filter="url(#glyph)">
+      <!-- branch to the accent commit -->
+      <path d="M548 330 L742 524" stroke="url(#line)" stroke-width="62" fill="none"/>
+      <!-- incoming history, then the trunk hooking into a "J" -->
+      <path d="M178 -40 L548 330 V642 A122 122 0 0 1 304 642" stroke="url(#line)" stroke-width="62" stroke-linejoin="round" fill="none"/>
+      <circle cx="548" cy="330" r="76" fill="#FFFFFF"/>
+      <circle cx="304" cy="620" r="76" fill="url(#line)"/>
+      <circle cx="742" cy="524" r="76" fill="url(#accent)"/>
+    </g>
+  </g>
+</svg>

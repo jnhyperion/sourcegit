@@ -321,7 +321,7 @@
                 </TextBox>
               </Grid>
 
-              <Grid Grid.Row="1" x:Name="LeftSidebarGroups" Margin="0,4,0,0" RowDefinitions="Auto,Auto,28,Auto,28,Auto,28,Auto,28,Auto,28,Auto" SizeChanged="OnLeftSidebarSizeChanged">
+              <Grid Grid.Row="1" x:Name="LeftSidebarGroups" Margin="0,4,0,0" RowDefinitions="Auto,Auto,28,Auto,28,Auto,28,Auto,Auto,Auto,Auto,Auto" SizeChanged="OnLeftSidebarSizeChanged">
                 <!-- Pinned Branches -->
                 <ToggleButton Grid.Row="0" Classes="group_expander"
                               IsChecked="{Binding IsPinnedBranchGroupExpanded, Mode=TwoWay}"
@@ -458,7 +458,9 @@
                             SearchRequested="OnToggleSidebarFilter"/>
 
                 <!-- Submodules -->
-                <ToggleButton Grid.Row="8" Classes="group_expander" IsChecked="{Binding IsSubmoduleGroupExpanded, Mode=TwoWay}">
+                <ToggleButton Grid.Row="8" Classes="group_expander"
+                              IsChecked="{Binding IsSubmoduleGroupExpanded, Mode=TwoWay}"
+                              IsVisible="{Binding Submodules, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}">
                   <Grid ColumnDefinitions="16,*,Auto,Auto,Auto">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Submodules}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -469,7 +471,6 @@
                                   Classes="line_path"
                                   Width="14"
                                   IsChecked="{Binding ShowSubmodulesAsTree, Mode=TwoWay}"
-                                  IsVisible="{Binding Submodules, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"
                                   ToolTip.Tip="{DynamicResource Text.Repository.ShowSubmodulesAsTree}">
                       <Path Width="11" Height="11" Data="{DynamicResource Icons.Tree}"/>
                     </ToggleButton>
@@ -478,7 +479,6 @@
                             Width="14"
                             Margin="8,0"
                             Command="{Binding UpdateSubmodules}"
-                            IsVisible="{Binding Submodules, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"
                             ToolTip.Tip="{DynamicResource Text.Repository.Submodules.Update}">
                       <Path Width="12" Height="12" Data="{StaticResource Icons.Loading}"/>
                     </Button>
@@ -503,7 +503,9 @@
                                   SearchRequested="OnToggleSidebarFilter"/>
 
                 <!-- Worktrees -->
-                <ToggleButton Grid.Row="10" Classes="group_expander" IsChecked="{Binding IsWorktreeGroupExpanded, Mode=TwoWay}">
+                <ToggleButton Grid.Row="10" Classes="group_expander"
+                              IsChecked="{Binding IsWorktreeGroupExpanded, Mode=TwoWay}"
+                              IsVisible="{Binding Worktrees, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}">
                   <Grid ColumnDefinitions="16,*,Auto,Auto">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Worktrees}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -515,7 +517,6 @@
                             Width="14"
                             Margin="8,0"
                             Click="OnPruneWorktrees"
-                            IsVisible="{Binding Worktrees, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"
                             ToolTip.Tip="{DynamicResource Text.Repository.Worktrees.Prune}">
                       <Path Width="12" Height="12" Data="{StaticResource Icons.Loading}"/>
                     </Button>

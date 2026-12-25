@@ -4,7 +4,7 @@
   </ResourceDictionary.MergedDictionaries>
 
   <x:String x:Key="Text.About" xml:space="preserve">אודות</x:String>
-  <x:String x:Key="Text.About.Menu" xml:space="preserve">אודות SourceGit</x:String>
+  <x:String x:Key="Text.About.Menu" xml:space="preserve">אודות Johnny's SourceGit</x:String>
   <x:String x:Key="Text.About.ReleaseDate" xml:space="preserve">תאריך שחרור: {0}</x:String>
   <x:String x:Key="Text.About.ReleaseNotes" xml:space="preserve">הערות שחרור</x:String>
   <x:String x:Key="Text.About.SubTitle" xml:space="preserve">לקוח Git גרפי, חופשי ובקוד פתוח</x:String>
@@ -21,7 +21,7 @@
   <x:String x:Key="Text.AIAssistant.Regen" xml:space="preserve">צור מחדש</x:String>
   <x:String x:Key="Text.AIAssistant.Tip" xml:space="preserve">שימוש ב־AI ליצירת הודעת commit</x:String>
   <x:String x:Key="Text.AIAssistant.Use" xml:space="preserve">שימוש</x:String>
-  <x:String x:Key="Text.App.Hide" xml:space="preserve">הסתר SourceGit</x:String>
+  <x:String x:Key="Text.App.Hide" xml:space="preserve">הסתר Johnny's SourceGit</x:String>
   <x:String x:Key="Text.App.HideOthers" xml:space="preserve">הסתר אחרים</x:String>
   <x:String x:Key="Text.App.ShowAll" xml:space="preserve">הצג הכול</x:String>
   <x:String x:Key="Text.Apply.3Way" xml:space="preserve">3-Way Merge</x:String>
@@ -38,7 +38,7 @@
   <x:String x:Key="Text.Archive.File.Placeholder" xml:space="preserve">בחר נתיב לקובץ הארכיון</x:String>
   <x:String x:Key="Text.Archive.Revision" xml:space="preserve">Revision:</x:String>
   <x:String x:Key="Text.Archive.Title" xml:space="preserve">ארכב</x:String>
-  <x:String x:Key="Text.Askpass" xml:space="preserve">SourceGit Askpass</x:String>
+  <x:String x:Key="Text.Askpass" xml:space="preserve">Johnny's SourceGit Askpass</x:String>
   <x:String x:Key="Text.Askpass.Passphrase" xml:space="preserve">הזן passphrase:</x:String>
   <x:String x:Key="Text.AssumeUnchanged" xml:space="preserve">קבצים בהנחת assume-unchanged</x:String>
   <x:String x:Key="Text.AssumeUnchanged.Empty" xml:space="preserve">אין קבצים בהנחת assume-unchanged</x:String>

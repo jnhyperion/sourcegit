@@ -4,7 +4,7 @@
   </ResourceDictionary.MergedDictionaries>
 
   <x:String x:Key="Text.About" xml:space="preserve">Tentang</x:String>
-  <x:String x:Key="Text.About.Menu" xml:space="preserve">Tentang SourceGit</x:String>
+  <x:String x:Key="Text.About.Menu" xml:space="preserve">Tentang Johnny's SourceGit</x:String>
   <x:String x:Key="Text.About.ReleaseDate" xml:space="preserve">Tanggal Rilis: {0}</x:String>
   <x:String x:Key="Text.About.ReleaseNotes" xml:space="preserve">Catatan Rilis</x:String>
   <x:String x:Key="Text.About.SubTitle" xml:space="preserve">Klien Git GUI Opensource &amp; Gratis</x:String>
@@ -21,7 +21,7 @@
   <x:String x:Key="Text.AIAssistant.Regen" xml:space="preserve">BUAT ULANG</x:String>
   <x:String x:Key="Text.AIAssistant.Tip" xml:space="preserve">Gunakan AI untuk membuat pesan commit</x:String>
   <x:String x:Key="Text.AIAssistant.Use" xml:space="preserve">Gunakan</x:String>
-  <x:String x:Key="Text.App.Hide" xml:space="preserve">Sembunyikan SourceGit</x:String>
+  <x:String x:Key="Text.App.Hide" xml:space="preserve">Sembunyikan Johnny's SourceGit</x:String>
   <x:String x:Key="Text.App.HideOthers" xml:space="preserve">Sembunyikan Lainnya</x:String>
   <x:String x:Key="Text.App.ShowAll" xml:space="preserve">Tampilkan Semua</x:String>
   <x:String x:Key="Text.Apply.3Way" xml:space="preserve">Merge 3 Arah</x:String>
@@ -41,7 +41,7 @@
   <x:String x:Key="Text.Archive.File.Placeholder" xml:space="preserve">Pilih jalur berkas arsip</x:String>
   <x:String x:Key="Text.Archive.Revision" xml:space="preserve">Revisi:</x:String>
   <x:String x:Key="Text.Archive.Title" xml:space="preserve">Arsip</x:String>
-  <x:String x:Key="Text.Askpass" xml:space="preserve">SourceGit Askpass</x:String>
+  <x:String x:Key="Text.Askpass" xml:space="preserve">Johnny's SourceGit Askpass</x:String>
   <x:String x:Key="Text.Askpass.Passphrase" xml:space="preserve">Masukkan passphrase:</x:String>
   <x:String x:Key="Text.AssumeUnchanged" xml:space="preserve">BERKAS DIASUMSIKAN TIDAK BERUBAH</x:String>
   <x:String x:Key="Text.AssumeUnchanged.Empty" xml:space="preserve">TIDAK ADA BERKAS YANG DIASUMSIKAN TIDAK BERUBAH</x:String>

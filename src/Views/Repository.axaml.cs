@@ -264,7 +264,8 @@ namespace SourceGit.Views
             if (DataContext is not ViewModels.Repository { UIStates: { } } vm)
                 return;
 
-            var groupHeaders = 5 + (vm.HasPinnedBranches ? 1 : 0);
+            // Local branches, remotes and tags are always visible. Other groups are hidden when they are empty.
+            var groupHeaders = 3 + (vm.HasPinnedBranches ? 1 : 0) + (vm.Submodules.Count > 0 ? 1 : 0) + (vm.Worktrees.Count > 0 ? 1 : 0);
             var leftHeight = LeftSidebarGroups.Bounds.Height - 28.0 * groupHeaders - 4;
             if (leftHeight <= 0)
                 return;

@@ -4,7 +4,7 @@
   </ResourceDictionary.MergedDictionaries>
 
   <x:String x:Key="Text.About" xml:space="preserve">Про програму</x:String>
-  <x:String x:Key="Text.About.Menu" xml:space="preserve">Про SourceGit</x:String>
+  <x:String x:Key="Text.About.Menu" xml:space="preserve">Про Johnny's SourceGit</x:String>
   <x:String x:Key="Text.About.SubTitle" xml:space="preserve">Безкоштовний Git GUI клієнт з відкритим кодом</x:String>
   <x:String x:Key="Text.AddWorktree" xml:space="preserve">Додати робоче дерево</x:String>
   <x:String x:Key="Text.AddWorktree.Location" xml:space="preserve">Розташування:</x:String>
@@ -28,7 +28,7 @@
   <x:String x:Key="Text.Archive.File.Placeholder" xml:space="preserve">Виберіть шлях до файлу архіву</x:String>
   <x:String x:Key="Text.Archive.Revision" xml:space="preserve">Ревізія:</x:String>
   <x:String x:Key="Text.Archive.Title" xml:space="preserve">Архівувати</x:String>
-  <x:String x:Key="Text.Askpass" xml:space="preserve">SourceGit Askpass</x:String>
+  <x:String x:Key="Text.Askpass" xml:space="preserve">Johnny's SourceGit Askpass</x:String>
   <x:String x:Key="Text.AssumeUnchanged" xml:space="preserve">ФАЙЛИ, ЩО ВВАЖАЮТЬСЯ НЕЗМІНЕНИМИ</x:String>
   <x:String x:Key="Text.AssumeUnchanged.Empty" xml:space="preserve">НЕМАЄ ФАЙЛІВ, ЩО ВВАЖАЮТЬСЯ НЕЗМІНЕНИМИ</x:String>
   <x:String x:Key="Text.Avatar.Refetch" xml:space="preserve">Оновити</x:String>

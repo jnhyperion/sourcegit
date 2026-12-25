@@ -54,10 +54,15 @@ namespace SourceGit.Views
             }
             else if (node.Backend is Models.Branch branch)
             {
+                // Local branches without an existing remote branch to track use a `computer` icon.
+                var isLocalOnly = branch is { IsLocal: true, IsDetachedHead: false, HasRemoteUpstream: false };
+
                 if (branch.IsCurrent)
-                    CreateContent(new Thickness(0, 0, 0, 0), "Icons.CheckCircled", Brushes.Green);
+                    CreateContent(new Thickness(0, 0, 0, 0), isLocalOnly ? "Icons.Local.Checked" : "Icons.CheckCircled", Brushes.Green);
                 else if (branch.IsLocal && !string.IsNullOrEmpty(branch.WorktreePath))
-                    CreateContent(new Thickness(2, 0, 0, 0), "Icons.Branch", Brushes.DarkCyan);
+                    CreateContent(new Thickness(isLocalOnly ? 0 : 2, 0, 0, 0), isLocalOnly ? "Icons.Local" : "Icons.Branch", Brushes.DarkCyan);
+                else if (isLocalOnly)
+                    CreateContent(new Thickness(0, 0, 0, 0), "Icons.Local");
                 else
                     CreateContent(new Thickness(2, 0, 0, 0), "Icons.Branch");
             }

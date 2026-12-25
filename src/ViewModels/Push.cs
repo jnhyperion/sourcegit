@@ -169,6 +169,21 @@ namespace SourceGit.ViewModels
 
         public override async Task<bool> Sure()
         {
+            // The user may push to an unexpected remote branch when the names are different. Keep this popup open
+            // if the user cancels, so that another remote branch can be selected.
+            if (_selectedLocalBranch.IsUpstreamNameMismatched &&
+                !_selectedLocalBranch.Name.Equals(_selectedRemoteBranch.Name, StringComparison.Ordinal))
+            {
+                var msg = App.Text("Push.ConfirmNameMismatched",
+                    _selectedLocalBranch.Name,
+                    _selectedLocalBranch.Upstream.Substring(13),
+                    _selectedRemoteBranch.FriendlyName);
+
+                var shouldContinue = await App.AskConfirmAsync(msg, Models.ConfirmButtonType.YesNo);
+                if (!shouldContinue)
+                    return false;
+            }
+
             using var lockWatcher = _repo.LockWatcher();
             ProgressDescription = $"Push {_selectedLocalBranch.Name} -> {_selectedRemoteBranch.FriendlyName} ...";
 

@@ -61,6 +61,11 @@ namespace SourceGit.ViewModels
             get => Backend is Models.Branch { IsUpstreamGone: true };
         }
 
+        public bool ShowUpstreamNameMismatchedTip
+        {
+            get => Backend is Models.Branch { IsUpstreamNameMismatched: true };
+        }
+
         public string BranchesCount
         {
             get => Backend is Models.Branch { IsDetachedHead: true } ? "(Detached)" : (Counter > 0 ? $"({Counter})" : string.Empty);

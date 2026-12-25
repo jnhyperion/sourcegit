@@ -4,7 +4,7 @@
   </ResourceDictionary.MergedDictionaries>
 
   <x:String x:Key="Text.About" xml:space="preserve">Quant a</x:String>
-  <x:String x:Key="Text.About.Menu" xml:space="preserve">Quant a SourceGit</x:String>
+  <x:String x:Key="Text.About.Menu" xml:space="preserve">Quant a Johnny's SourceGit</x:String>
   <x:String x:Key="Text.About.ReleaseDate" xml:space="preserve">Data de llançament: {0}</x:String>
   <x:String x:Key="Text.About.ReleaseNotes" xml:space="preserve">Notes de la versió</x:String>
   <x:String x:Key="Text.About.SubTitle" xml:space="preserve">Client Git gràfic de codi obert i gratuït</x:String>
@@ -21,7 +21,7 @@
   <x:String x:Key="Text.AIAssistant.Regen" xml:space="preserve">REGENERA</x:String>
   <x:String x:Key="Text.AIAssistant.Tip" xml:space="preserve">Utilitza la IA per generar un missatge de comissió</x:String>
   <x:String x:Key="Text.AIAssistant.Use" xml:space="preserve">Utilitza</x:String>
-  <x:String x:Key="Text.App.Hide" xml:space="preserve">Amaga SourceGit</x:String>
+  <x:String x:Key="Text.App.Hide" xml:space="preserve">Amaga Johnny's SourceGit</x:String>
   <x:String x:Key="Text.App.HideOthers" xml:space="preserve">Amaga els altres</x:String>
   <x:String x:Key="Text.App.ShowAll" xml:space="preserve">Mostra-ho tot</x:String>
   <x:String x:Key="Text.Apply.3Way" xml:space="preserve">Fusió a 3 bandes</x:String>
@@ -41,7 +41,7 @@
   <x:String x:Key="Text.Archive.File.Placeholder" xml:space="preserve">Seleccioneu la ruta del fitxer d'arxiu</x:String>
   <x:String x:Key="Text.Archive.Revision" xml:space="preserve">Revisió:</x:String>
   <x:String x:Key="Text.Archive.Title" xml:space="preserve">Arxiva</x:String>
-  <x:String x:Key="Text.Askpass" xml:space="preserve">Askpass de SourceGit</x:String>
+  <x:String x:Key="Text.Askpass" xml:space="preserve">Askpass de Johnny's SourceGit</x:String>
   <x:String x:Key="Text.Askpass.Passphrase" xml:space="preserve">Introduïu la frase de pas:</x:String>
   <x:String x:Key="Text.AssumeUnchanged" xml:space="preserve">FITXERS AMB CANVIS IGNORATS</x:String>
   <x:String x:Key="Text.AssumeUnchanged.Empty" xml:space="preserve">CAP FITXER NO TÉ ELS CANVIS IGNORATS</x:String>

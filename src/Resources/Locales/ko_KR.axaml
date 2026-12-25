@@ -4,7 +4,7 @@
   </ResourceDictionary.MergedDictionaries>
 
   <x:String x:Key="Text.About" xml:space="preserve">정보</x:String>
-  <x:String x:Key="Text.About.Menu" xml:space="preserve">SourceGit 정보</x:String>
+  <x:String x:Key="Text.About.Menu" xml:space="preserve">Johnny's SourceGit 정보</x:String>
   <x:String x:Key="Text.About.ReleaseDate" xml:space="preserve">배포일: {0}</x:String>
   <x:String x:Key="Text.About.ReleaseNotes" xml:space="preserve">릴리스 노트</x:String>
   <x:String x:Key="Text.About.SubTitle" xml:space="preserve">오픈소스 &amp; 무료 Git GUI 클라이언트</x:String>
@@ -21,7 +21,7 @@
   <x:String x:Key="Text.AIAssistant.Regen" xml:space="preserve">재생성</x:String>
   <x:String x:Key="Text.AIAssistant.Tip" xml:space="preserve">AI를 사용하여 커밋 메시지 생성</x:String>
   <x:String x:Key="Text.AIAssistant.Use" xml:space="preserve">사용</x:String>
-  <x:String x:Key="Text.App.Hide" xml:space="preserve">SourceGit 숨기기</x:String>
+  <x:String x:Key="Text.App.Hide" xml:space="preserve">Johnny's SourceGit 숨기기</x:String>
   <x:String x:Key="Text.App.HideOthers" xml:space="preserve">다른 항목 숨기기</x:String>
   <x:String x:Key="Text.App.ShowAll" xml:space="preserve">모두 보기</x:String>
   <x:String x:Key="Text.Apply.3Way" xml:space="preserve">3방향 병합</x:String>
@@ -41,7 +41,7 @@
   <x:String x:Key="Text.Archive.File.Placeholder" xml:space="preserve">아카이브 파일 경로 선택</x:String>
   <x:String x:Key="Text.Archive.Revision" xml:space="preserve">리비전:</x:String>
   <x:String x:Key="Text.Archive.Title" xml:space="preserve">아카이브</x:String>
-  <x:String x:Key="Text.Askpass" xml:space="preserve">SourceGit Askpass</x:String>
+  <x:String x:Key="Text.Askpass" xml:space="preserve">Johnny's SourceGit Askpass</x:String>
   <x:String x:Key="Text.Askpass.Passphrase" xml:space="preserve">암호 입력:</x:String>
   <x:String x:Key="Text.AssumeUnchanged" xml:space="preserve">변경되지 않음으로 간주된 파일</x:String>
   <x:String x:Key="Text.AssumeUnchanged.Empty" xml:space="preserve">변경되지 않음으로 간주된 파일 없음</x:String>

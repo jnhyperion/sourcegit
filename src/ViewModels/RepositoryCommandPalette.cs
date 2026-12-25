@@ -68,6 +68,8 @@ namespace SourceGit.ViewModels
             // Raw-Actions
             _cmds.Add(new("Repository.NewBranch", "create branch", "Branch.Add", () => repo.CreateNewBranch()));
             _cmds.Add(new("CreateTag.Title", "create tag", "Tag.Add", () => repo.CreateNewTag()));
+            _cmds.Add(new("Repository.Submodules.Add", "add submodule", "Submodule.Add", () => repo.AddSubmodule()));
+            _cmds.Add(new("Repository.Worktrees.Add", "add worktree", "Worktree.Add", () => repo.AddWorktree()));
             _cmds.Add(new("Fetch", "fetch", "Fetch", async () => await repo.FetchAsync(false)));
             _cmds.Add(new("Pull.Title", "pull", "Pull", async () => await repo.PullAsync(false)));
             _cmds.Add(new("Push", "push", "Push", async () => await repo.PushAsync(false)));

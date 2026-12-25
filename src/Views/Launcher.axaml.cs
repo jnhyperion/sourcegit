@@ -5,6 +5,8 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Platform;
+using Avalonia.Threading;
 
 namespace SourceGit.Views
 {
@@ -64,6 +66,10 @@ namespace SourceGit.Views
                         return;
                     }
                 }
+
+                // The saved area does not fit any screen (e.g. screens have been re-arranged). Keep the window on the screen it was on.
+                if (TryFitIntoOverlappedScreen(screens, desiredRect))
+                    return;
             }
 
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -98,6 +104,9 @@ namespace SourceGit.Views
                     CaptionHeight = new GridLength(state == WindowState.Maximized ? 30 : 38);
 
                 ViewModels.Preferences.Instance.Layout.LauncherWindowState = state;
+
+                if (state != WindowState.Normal)
+                    _saveNormalBoundsTimer?.Stop();
             }
             else if (change.Property == IsActiveProperty)
             {
@@ -117,13 +126,7 @@ namespace SourceGit.Views
         protected override void OnSizeChanged(SizeChangedEventArgs e)
         {
             base.OnSizeChanged(e);
-
-            if (WindowState == WindowState.Normal)
-            {
-                var layout = ViewModels.Preferences.Instance.Layout;
-                layout.LauncherWidth = Width;
-                layout.LauncherHeight = Height;
-            }
+            RequestSaveNormalBounds();
         }
 
         protected override async void OnKeyDown(KeyEventArgs e)
@@ -335,6 +338,9 @@ namespace SourceGit.Views
         {
             base.OnClosing(e);
 
+            if (_saveNormalBoundsTimer is { IsEnabled: true })
+                SaveNormalBounds();
+
             if (!Design.IsDesignMode && DataContext is ViewModels.Launcher launcher)
                 launcher.CloseAll();
         }
@@ -351,12 +357,68 @@ namespace SourceGit.Views
 
         private void OnPositionChanged(object sender, PixelPointEventArgs e)
         {
-            if (WindowState == WindowState.Normal)
+            RequestSaveNormalBounds();
+        }
+
+        /// <summary>
+        ///     When the window is maximized by the system (e.g. the zoom animation on macOS), it is moved and resized several times
+        ///     before `WindowState` changes. So wait until the window is stable, otherwise the maximized area is saved as the normal one.
+        /// </summary>
+        private void RequestSaveNormalBounds()
+        {
+            if (WindowState != WindowState.Normal)
+                return;
+
+            if (_saveNormalBoundsTimer == null)
             {
-                var layout = ViewModels.Preferences.Instance.Layout;
-                layout.LauncherPositionX = Position.X;
-                layout.LauncherPositionY = Position.Y;
+                _saveNormalBoundsTimer = new DispatcherTimer() { Interval = TimeSpan.FromSeconds(1) };
+                _saveNormalBoundsTimer.Tick += (_, _) => SaveNormalBounds();
             }
+
+            _saveNormalBoundsTimer.Stop();
+            _saveNormalBoundsTimer.Start();
+        }
+
+        private void SaveNormalBounds()
+        {
+            _saveNormalBoundsTimer.Stop();
+
+            if (WindowState != WindowState.Normal)
+                return;
+
+            var layout = ViewModels.Preferences.Instance.Layout;
+            layout.LauncherWidth = Width;
+            layout.LauncherHeight = Height;
+            layout.LauncherPositionX = Position.X;
+            layout.LauncherPositionY = Position.Y;
+        }
+
+        private bool TryFitIntoOverlappedScreen(Screens screens, PixelRect desired)
+        {
+            Screen target = null;
+            var maxOverlap = 0L;
+            foreach (var screen in screens.All)
+            {
+                var overlap = screen.WorkingArea.Intersect(desired);
+                var size = (long)overlap.Width * overlap.Height;
+                if (size > maxOverlap)
+                {
+                    maxOverlap = size;
+                    target = screen;
+                }
+            }
+
+            if (target == null)
+                return false;
+
+            var area = target.WorkingArea;
+            var scaling = OperatingSystem.IsMacOS() ? 1.0 : target.Scaling;
+            Width = Math.Min(Width, area.Width / scaling);
+            Height = Math.Min(Height, area.Height / scaling);
+            Position = new PixelPoint(
+                Math.Max(area.X, Math.Min(desired.X, area.Right - (int)(Width * scaling))),
+                Math.Max(area.Y, Math.Min(desired.Y, area.Bottom - (int)(Height * scaling))));
+            return true;
         }
 
         private void OnOpenWorkspaceMenu(object sender, RoutedEventArgs e)
@@ -449,6 +511,7 @@ namespace SourceGit.Views
 
         private GridLength _captionHeight = new(32);
         private WindowState _lastWindowState = WindowState.Normal;
+        private DispatcherTimer _saveNormalBoundsTimer = null;
     }
 }
 
